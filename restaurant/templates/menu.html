@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1>Menu</h1>
+<!--Begin col-->
+<div class="column">
+   <!-- Step 14: Create for loop -->
+   <p>
+      {%for item in menu%}
+      <a href=" {% url 'menu_item' pk=item.pk %}">{{ item.name }}</a>
+      <!-- Step 14: Add DTL variable for name -->
+      <span class="menu-price">$ {{item.price}}.00</span>
+      <!-- Step 14: Add DTL variable for price --> 
+      {%endfor%}
+   </p>
+   <!-- Step 14: End or loop -->
+</div>
+<!--End col-->
+{% endblock %}
